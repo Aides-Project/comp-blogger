@@ -1,6 +1,6 @@
 # Contributing to Blogger for Aides
 
-Read [AGENTS.md](AGENTS.md), the [user guide](README.md) and the [connection checklist](CONNECTION.md). Suggested English About text is “Compare Blogger drafts, review changes and publish or schedule a saved post.” Keep examples synthetic and use no live credentials.
+Read [AGENTS.md](AGENTS.md), the [user guide](README.md) and the [connection checklist](CONNECTION.md). Suggested English About text is “Turn your own notes into a blog draft in Chat without signing in to Blogger. Blogger access and publishing are unavailable.” Keep examples synthetic and use no live credentials.
 
 ## Create and verify a project with the shared CLI
 

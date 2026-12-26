@@ -4,15 +4,26 @@
 
 ## Overview
 
-Turn a note you wrote into a post, compare it with your saved Blogger draft and decide when to share it. The writing guide works without a Blogger connection. Live access requires a reviewed sign-in configuration, which this local build does not include.
+Turn your own note into a blog draft in Chat without signing in to Blogger. A model authorized to process the selected text must be available.
+
+**Blogger access is unavailable pending Google registration and review.** The native editor, widget, reading, comparison, saving, publishing and scheduling are unavailable. The following service instructions apply only after approval.
 
 ## Features
+
+**Draft a blog post from my note** returns a title, plain-text body and optional labels. It never reads from Blogger or saves or publishes the result.
+
+### Service features pending approval
 
 - Choose a blog by ID and domain. Browse drafts, scheduled posts or published posts by label. Request the body only when you need it. For a published post with a verified Blogspot link, confirm the destination before opening it.
 - Preview plain text, compare both versions and save a new draft or revise one of your own. The editor escapes HTML and preserves line breaks. Rich HTML that cannot be saved without changes is read-only and appears as inert source.
 - Check one blog's draft and scheduled counts in the read-only widget. A partial count is a lower bound. Drafts include work that has no pending approval. Check the timestamp and reopen Blogger for a fresh reading.
 
 ## Getting started
+
+1. Enable **Draft a blog post from my note** in your Area. Open a new Chat and manually select the Skill.
+2. Add a local passage you wrote and may share with the selected model. Ask for a draft and review the reply. Keep a separate copy if needed.
+
+### Setup only after approval
 
 1. Enable Blogger in the intended Area. In Accounts, connect Blogger through the system browser. Check the Google account, choose read access and enable only the blog list first. Other Google connections stay separate.
 2. Open **Blogger posts** and choose **List my blogs**. Match both the numeric ID and domain, even when titles are identical. Return to the connection settings and allow one blog ID per line, such as `123456789`. Enable the reads you need for this Area and allow native display.
@@ -23,6 +34,8 @@ Turn a note you wrote into a post, compare it with your saved Blogger draft and 
 ## Examples
 
 Ask “Turn my selected note into a blog post.” Use only your own material that you may share with the selected model. The Skill returns a title, plain-text body and optional labels in Chat. It does not save or publish the draft. Keep Blogger results out of Chat.
+
+### Examples only after approval
 
 - **Create.** In the desktop composer, start a new draft titled `A quieter route`, add a paragraph and labels `Walks, Maps`. Compare the text with the target blog, check the author, ID and domain and approve saving a remote draft. Other blog editors may see it. Verify the returned post ID and `DRAFT`.
 - **Revise.** Load the saved draft by ID. Edit your text and compare it with the remote copy. Check the timestamp and both versions before approving a replacement. On conflict, keep your text and reload the remote version before deciding what to keep. Use Blogger directly if the post is read-only.
@@ -38,13 +51,17 @@ Use a title of up to 150 UTF-8 bytes, a plain-text body of up to 8,192 bytes and
 
 ## Permissions
 
+The writing Skill needs only the text you provide and permission to use the selected model. No Google connection is required.
+
+### Separate permissions after approval
+
 The host verifies identity with OpenID and reads Blogger with `blogger.readonly`. Saving drafts and publishing also need `blogger`. Google receives the authorized queries and approved changes. Comparison sends your input to the workspace host and reads Blogger without saving your new text there. Each write requires a new approval. A remote change is still possible between the final check and the write.
 
 Blogger results are restricted to native display. They cannot be used for local or cloud models, long-term storage, indexing, embeddings, forwarding or background automation. Disable actions or remove the Area binding, disconnect the account and revoke the grant in Google to end access. Removing this component leaves your own notes and remote posts intact. Manage scheduled posts in Blogger even after removal. Recheck account, blog IDs and disabled actions after reinstalling or upgrading.
 
 ## Development
 
-Use Node.js 24.12 or later. The [public workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) rejects Blogger’s Google API origin with the Drive guard. This blocks publication with those tools. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the reviewed candidate checkout that supports the dedicated Blogger profile. Confirm both service negotiation markers. Preserve public workflow references until compatible tools are publicly available and reviewed.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify the dedicated Blogger profile even though it shares a Google API origin with Drive. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -58,7 +75,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/blogger-1.0.0.zip dist/blogger-1.0.0.zip.sha256
 ~~~
 
-Set AIDES_DEBUG_SERVER to the absolute path of the matching debug executable. With the candidate tools, run the following isolated tests without Google credentials. See the [connection checklist](CONNECTION.md) before authorized service testing.
+Set AIDES_DEBUG_SERVER to the absolute path of the matching debug executable. Run the following isolated tests without Google credentials. See the [connection checklist](CONNECTION.md) before authorized service testing.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/blogger-1.0.0.zip

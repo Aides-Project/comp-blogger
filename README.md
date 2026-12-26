@@ -15,9 +15,9 @@ Turn a note you wrote into a post, compare it with your saved Blogger draft and 
 ## Getting started
 
 1. Enable Blogger in the intended Area. In Accounts, connect Blogger through the system browser. Check the Google account, choose read access and enable only the blog list first. Other Google connections stay separate.
-2. List your blogs. Match both the numeric ID and domain, even when titles are identical. Return to the connection settings and allow one blog ID per line, such as `123456789`. Enable the reads you need for this Area and allow native display.
-3. Select the blog in the page and request posts. Readers should choose published posts. Authors can also check their own drafts. Choose an optional label, start at page 1 and follow the next page number. Each page holds up to 20 posts. Narrow the label if page 10 shows partial results.
-4. To use the widget, allow queue access and choose one authorized blog ID. On the same device, open **Blogger posts**, select that blog and choose **Check draft and scheduled counts**. The widget displays that local result for up to five minutes or until access expires, whichever comes first. Repeat the check to refresh. The widget never polls Google.
+2. Open **Blogger posts** and choose **List my blogs**. Match both the numeric ID and domain, even when titles are identical. Return to the connection settings and allow one blog ID per line, such as `123456789`. Enable the reads you need for this Area and allow native display.
+3. Select the authorized blog or enter its numeric ID. Choose **Drafts**, **Scheduled** or **Published**. Readers should choose **Published**. Enter an optional label, select page 1 and choose **Load posts**. Start over at page 1 when you change filters. Choose a post ID and select **Open post** to read the text. Each page holds up to 20 posts. Narrow the label if page 10 shows partial results.
+4. To use the widget, allow queue access and choose one authorized blog ID. On the same device, open **Blogger posts**, select that blog and choose **Check draft and scheduled counts**. The widget displays that local result for up to five minutes or until access expires, whichever comes first. Repeat the check to refresh, then reload the widget in this Area. Each state covers up to 200 posts. Missing data cannot establish a zero count. The widget never polls Google.
 5. To save or publish, add Blogger management access and enable each required action separately. Keep an independent copy of your own writing before closing the editor or changing accounts.
 
 ## Examples

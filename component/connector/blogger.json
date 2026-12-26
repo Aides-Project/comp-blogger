@@ -356,16 +356,6 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 200
-          },
-          "items": {
-            "type": "array",
-            "maxItems": 0,
-            "items": {
-              "type": "object",
-              "properties": {},
-              "required": [],
-              "additionalProperties": false
-            }
           }
         },
         "required": [
@@ -374,8 +364,7 @@
           "asOf",
           "resource",
           "drafts",
-          "scheduled",
-          "items"
+          "scheduled"
         ],
         "additionalProperties": false
       },

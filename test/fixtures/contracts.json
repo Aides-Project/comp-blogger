@@ -250,7 +250,6 @@
       "source": "blogger",
       "status": "ok",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 1,
       "scheduled": 2
@@ -268,7 +267,6 @@
       "source": "blogger",
       "status": "ok",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 1,
       "scheduled": 2,
@@ -1948,7 +1946,6 @@
       "source": "blogger",
       "status": "partial",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 200,
       "scheduled": 1
@@ -1966,7 +1963,6 @@
       "source": "blogger",
       "status": "ok",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 0,
       "scheduled": 0
@@ -1984,7 +1980,6 @@
       "source": "blogger",
       "status": "ok",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 1,
       "scheduled": 1
@@ -2022,7 +2017,6 @@
       "source": "blogger",
       "status": "ok",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 1,
       "scheduled": 2,
@@ -2041,7 +2035,6 @@
       "source": "blogger",
       "status": "ok",
       "asOf": "2027-09-01T00:00:00Z",
-      "items": [],
       "resource": "14",
       "drafts": 201,
       "scheduled": 2
@@ -2927,6 +2920,24 @@
       "preview": "Note\n\nNew note\n\nReading, Ideas",
       "different": false,
       "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "partial",
+      "asOf": "2027-09-01T00:00:00Z",
+      "resource": "14",
+      "drafts": 200,
+      "scheduled": 1,
+      "items": []
     }
   }
 ]

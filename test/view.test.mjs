@@ -80,3 +80,90 @@ test('Post filters pass literal states and string page numbers independent of lo
   assert.equal(parameters('posts', partial.input).page, '10')
   assert.ok(rows(partial).length > 0)
 })
+
+test('Nine native actions map every parameter to its own state key and results to declared columns', () => {
+  const ids = [...reads, 'compare', ...Object.keys(writes)]
+  assert.deepEqual(page.actions.map(a => a.id), ids)
+  assert.deepEqual(nodes.filter(n => n.type === 'result').map(n => n.action).sort(), [...ids].sort())
+  const keys = new Set()
+  for (const id of ids) {
+    const op = connector.operations.find(op => op.id === id)
+    assert.ok(op.availability.includes('view'))
+    const expected = Object.keys(op.input.properties).map(key => {
+      keys.add(key)
+      return [key, '$state.' + key]
+    })
+    assert.equal(actions[id].operation, id)
+    assert.deepEqual(actions[id].input, Object.fromEntries(expected))
+    const result = results[id]
+    assert.equal(result.itemsKey, id === 'queue' ? undefined : 'items')
+    const { properties } = op.output
+    const schema = id === 'queue' ? properties : properties.items.items.properties
+    assert.deepEqual(Object.keys(result.columns), result.fields)
+    for (const key of result.fields) {
+      assert.ok(Object.hasOwn(schema, key), id + '.' + key)
+      assert.match(result.columns[key].label, /^@l10n:page\./)
+      if (['asOf','updated','published'].includes(key)) {
+        assert.equal(result.columns[key].format, 'dateTime')
+        assert.equal(result.columns[key].timeZone, 'local')
+      }
+    }
+    assert.equal(result.fields.includes('body'), id === 'detail')
+    assert.equal(result.fields.includes('link'), ['posts','detail'].includes(id))
+  }
+  assert.deepEqual(page.state, Object.fromEntries([...keys].map(key =>
+    [key, key === 'state' ? 'DRAFT' : key === 'page' ? '1' : ''])))
+})
+
+test('Queue shows header counts including zero and partial lower bounds without an empty collection', () => {
+  const counts = fixtures.filter(x => x.operation === 'queue' && x.expect === 'accept' && x.output)
+  for (const f of counts) {
+    const { resource, drafts, scheduled, status, asOf } = f.output
+    assert.equal(f.output.items, undefined)
+    assert.deepEqual(rows(f), [{ resource, drafts, scheduled, status, asOf }])
+  }
+  assert.ok(counts.some(x => x.output.drafts === 0 && x.output.scheduled === 0))
+  assert.ok(counts.some(x => x.output.drafts === 200 && x.output.status === 'partial'))
+  for (const key of ['drafts','scheduled']) assert.equal(results.queue.columns[key].format, 'decimal')
+})
+
+test('Only details expose body text, and remote markup never populates an input or link', () => {
+  const rich = samples('compare').find(x => x.output.items[0]?.body.startsWith('<script>'))
+  const detail = { operation: 'detail', output: rich.output }
+  const [row] = rows(detail)
+  assert.equal(row.body, rich.output.items[0].body)
+  assert.equal(row.editable, false)
+  assert.equal(results.detail.columns.body.format ?? 'text', 'text')
+  assert.deepEqual(parameters('compare', { resource: rich.input.resource, id: row.id }),
+    { resource: rich.input.resource, id: row.id, body: '', title: '', labels: '' })
+  assert.equal(rows(rich)[0].body, undefined)
+  const live = samples('posts').find(x => x.input.state === 'LIVE')
+  assert.equal(rows(live)[0].link, live.output.items[0].link)
+  assert.equal(rows(live)[0].body, undefined)
+})
+
+test('Readbacks preserve exact post, author and time while excluding draft sources and preview tokens', () => {
+  for (const [id, status] of Object.entries(writes)) {
+    const sample = samples(id)[0]
+    const { input, output } = sample
+    assert.deepEqual(parameters(id, { ...input, label: 'filter', state: 'DRAFT', page: '1' }), input)
+    const [row] = rows(sample)
+    assert.equal(row.id, output.items[0].id)
+    assert.equal(row.author, input.author)
+    assert.equal(row.state, status)
+    assert.equal(row.updated, output.items[0].updated)
+    for (const field of ['version','preview','body','link']) assert.ok(!(field in row))
+    if (id === 'schedule') assert.equal(Date.parse(row.published), Date.parse(input.when))
+    if (id === 'publish') assert.ok(results.publish.fields.includes('published'))
+  }
+})
+
+test('English and Simplified Chinese references cover labels, buttons, recovery and picker choices', () => {
+  const refs = [page.title, page.errorState, page.emptyState, page.accessibility,
+    ...page.actions.map(a => a.name),
+    ...nodes.flatMap(n => [n.title, n.text, ...(n.optionLabels || []),
+      ...Object.values(n.columns || {}).map(c => c.label)].filter(Boolean))]
+  for (const ref of refs) assert.match(ref, /^@l10n:(view\.blogger\.name|page\.[A-Za-z]+)$/)
+  assert.equal(page.title, '@l10n:view.blogger.name')
+  for (const button of nodes.filter(n => n.type === 'button')) assert.equal(button.title, actions[button.action].name)
+})

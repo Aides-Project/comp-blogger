@@ -1,16 +1,66 @@
 {
   "schemaVersion": 1,
   "id": "blogger",
-  "name": "blogger",
+  "name": "Blogger",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review Blogger drafts before publishing a post.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare Blogger drafts, review changes and publish or schedule a saved post.",
   "license": "MIT",
+  "connectors": [
+    {
+      "id": "blogger",
+      "name": "Blogger",
+      "entry": "connector/blogger.json"
+    }
+  ],
+  "keywords": [
+    "Blogger",
+    "Blogspot",
+    "blog",
+    "draft",
+    "schedule",
+    "publish",
+    "博客",
+    "博文",
+    "草稿",
+    "发文",
+    "定时发布"
+  ],
+  "views": [
+    {
+      "id": "blogger",
+      "name": "Blogger posts",
+      "entry": "views/blogger.json",
+      "requires": [
+        "connector:blogger"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "blogger",
+      "name": "Draft a blog post from my note",
+      "entry": "skills/blogger/SKILL.md",
+      "aliases": [
+        "Blogger writing guide",
+        "Local blog draft",
+        "博客写作",
+        "本地博文草稿"
+      ],
+      "examples": [
+        "Turn my selected note into a blog post.",
+        "把我选的笔记整理成博客"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "blogger",
+      "name": "Blogger drafts and schedule",
+      "entry": "widgets/blogger.json",
+      "requires": [
+        "connector:blogger"
+      ]
     }
   ]
 }

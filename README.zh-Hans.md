@@ -43,7 +43,7 @@ Blogger 返回的数据仅限原生展示，禁止用于本地或云端模型、
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 指向[固定工具版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)的 cli/index.mts 绝对路径，按[英文开发步骤](README.md#development)检查源码、词典、契约、文档和安装包。用候选工具和配套调试服务端复跑，核对两项服务协商标记，完成隔离安装、拒绝路径与卸载。兼容工具公开且通过审核后再更新工作流。真实测试前请阅读[连接清单](CONNECTION.md)。
+使用 Node.js 24.12 或更高版本。[公开工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)的 Drive 校验会拒绝 Blogger 的 Google API 域名，因此该版本无法发布此包。将 AIDES_COMPONENT_CLI 指向已支持独立 Blogger 配置的候选工具 cli/index.mts 绝对路径，按[英文开发步骤](README.md#development)检查源码、词典、契约、文档和安装包。用候选工具和配套调试服务端复跑，核对两项服务协商标记，完成隔离安装、拒绝路径与卸载。兼容工具公开且通过审核后再更新工作流。真实测试前请阅读[连接清单](CONNECTION.md)。
 
 ## 贡献 {#contributing}
 

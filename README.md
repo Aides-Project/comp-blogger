@@ -43,7 +43,7 @@ Blogger results are restricted to native display. They cannot be used for local 
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the candidate tools and confirm both service negotiation markers. Preserve public workflow references until compatible tools are publicly available and reviewed.
+Use Node.js 24.12 or later. The [public workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) rejects Blogger’s Google API origin with the Drive guard. This blocks publication with those tools. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the reviewed candidate checkout that supports the dedicated Blogger profile. Confirm both service negotiation markers. Preserve public workflow references until compatible tools are publicly available and reviewed.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

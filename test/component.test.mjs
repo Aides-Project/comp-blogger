@@ -33,7 +33,8 @@ test('Blogger has one dedicated service, no shared Google login or storage', () 
       assert.equal(op.input.properties.resource.format,'resource')
     }
     assert.ok(Object.values(op.input.properties).every(field => field.type === 'string'))
-    for (const spec of [op.input,op.output,op.output.properties.items.items]) assert.equal(spec.additionalProperties,false)
+    for (const spec of [op.input,op.output]) assert.equal(spec.additionalProperties,false)
+    if (op.id !== 'queue') assert.equal(op.output.properties.items.items.additionalProperties,false)
     assert.deepEqual(op.output.properties.source.enum,['blogger'])
   }
 })
@@ -68,8 +69,10 @@ test('Disambiguate same-name blogs and keep bodies out of paginated reads', () =
 
 test('Widget receives only queue counts, selection and freshness, including a partial lower bound', () => {
   const {properties} = operations.queue.output
-  assert.deepEqual(Object.keys(properties).sort(),['asOf','drafts','items','resource','scheduled','source','status'])
-  assert.equal(properties.items.maxItems,0)
+  assert.deepEqual(Object.keys(properties).sort(),['asOf','drafts','resource','scheduled','source','status'])
+  // The renderer prefers an items array over the top-level counts, even if empty.
+  assert.ok(outputs('queue').every(row => !('items' in row.output)))
+  assert.ok(cases.some(v => v.operation === 'queue' && v.output?.items?.length === 0 && v.expect === 'deny'))
   const rows = outputs('queue').filter(v => v.caller === 'widget')
   assert.ok(rows.some(v => v.output.status === 'partial' && v.output.drafts === 200))
   assert.ok(rows.some(v => v.output.drafts === 0 && v.output.scheduled === 0))

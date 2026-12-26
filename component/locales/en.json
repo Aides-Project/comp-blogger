@@ -60,5 +60,6 @@
   "page.createResult": "New draft in Blogger",
   "page.editResult": "Updated draft in Blogger",
   "page.publishResult": "Published post in Blogger",
-  "page.scheduleResult": "Scheduled post in Blogger"
+  "page.scheduleResult": "Scheduled post in Blogger",
+  "skill.blogger.name": "Draft a blog post from my note"
 }

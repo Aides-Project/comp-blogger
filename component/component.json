@@ -35,5 +35,22 @@
         "connector:blogger"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "blogger",
+      "name": "Draft a blog post from my note",
+      "entry": "skills/blogger/SKILL.md",
+      "aliases": [
+        "Blogger writing guide",
+        "Local blog draft",
+        "博客写作",
+        "本地博文草稿"
+      ],
+      "examples": [
+        "Turn my selected note into a blog post.",
+        "把我选的笔记整理成博客"
+      ]
+    }
   ]
 }

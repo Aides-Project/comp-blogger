@@ -1,6 +1,7 @@
 // Explicit integration test for an unsigned local ZIP and a disposable debug workspace.
 // No connection credentials, browser flow, models, Blogger requests or existing user profile.
 import assert from 'node:assert/strict'
+import cases from './fixtures/contracts.json' with { type: 'json' }
 import { spawn, execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { once } from 'node:events'
@@ -19,6 +20,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'blogger')
+for (const kind of ['views','widgets','skills']) assert.deepEqual(manifest[kind]?.map(item => item.id), ['blogger'])
 assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
@@ -115,24 +117,21 @@ try {
   assert.deepEqual(connector.resources, [resource])
   assert.ok(!connector.operations.some(id => ['publish','edit','create','schedule'].includes(id)))
   const checks = { incompatible, wrongResource, wrongPurpose, unknown, availability: auth.availability }
-  if (manifest.views || manifest.widgets) {
-    assert.deepEqual(installed.languages, ['en','zh-Hans'])
-    for (const lang of installed.languages) {
-      const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
-      for (const group of ['connectors','views','widgets','skills']) {
-        for (const item of manifest[group] ?? []) {
-          const key = group.slice(0,-1) + '.' + item.id + '.name'
-          assert.equal(installed.locales[lang][key], names[key])
-        }
+  assert.deepEqual(installed.languages, ['en','zh-Hans'])
+  for (const lang of installed.languages) {
+    const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
+    for (const group of ['connectors','views','widgets','skills']) {
+      for (const item of manifest[group] ?? []) {
+        const key = group.slice(0,-1) + '.' + item.id + '.name'
+        assert.equal(installed.locales[lang][key], names[key])
       }
-      const hint = installed.locales[lang]['connector.blogger.resourceHint']
-      assert.equal(hint, names['connector.blogger.resourceHint'])
-      assert.match(hint, /123456789/)
     }
+    const hint = installed.locales[lang]['connector.blogger.resourceHint']
+    assert.equal(hint, names['connector.blogger.resourceHint'])
+    assert.match(hint, /123456789/)
   }
   for (const kind of ['view','widget']) {
     const item = manifest[kind + 's']?.[0]
-    if (!item) continue
     const widget = kind === 'widget'
     const page = JSON.parse(readFileSync(new URL('../component/' + item.entry, import.meta.url)))
     const configuration = widget ? {resource} : undefined
@@ -141,19 +140,24 @@ try {
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = {area, binding:bound.id, version:bound.version, presentationVersion:4}
     assert.deepEqual((await api('page',scope)).page, page)
-    const ref = widget ? page.dataSources.find(row => row.operation === 'queue') : page.actions.find(row => row.operation === 'posts')
-    const denied = await api('invoke', { ...scope, operation:ref.operation, source:ref.id, input:{resource},
-      ...(widget ? {readOnly:true} : {}), requestID:randomUUID(), timeZone:'UTC', locale:widget ? 'zh-Hans' : 'en' }, true)
-    assert.equal(denied,403)
+    const unconnected = {}
+    // Try real, schema-valid fixture inputs. The unsigned test ZIP must never
+    // contact Google, grant a session, disclose queue counts or start a write.
+    for (const ref of widget ? page.dataSources : page.actions) {
+      const {input} = cases.find(v => v.operation === ref.operation && v.caller === kind && v.expect === 'accept')
+      const denied = await api('invoke', { ...scope, operation:ref.operation, input,
+        ...(widget ? {readOnly:true} : {}), requestID:randomUUID(), timeZone:'UTC', locale:widget ? 'zh-Hans' : 'en' }, true)
+      assert.equal(denied,403,ref.operation)
+      unconnected[ref.operation] = denied
+    }
+    assert.deepEqual(new Set(Object.keys(unconnected)),new Set(widget ? ['queue'] : operations))
     await change('remove',{binding:bound.id})
-    checks[kind] = {unconnected:denied, removed:await api('page',scope,true)}
+    checks[kind] = {unconnected, removed:await api('page',scope,true)}
   }
   await change('remove', { binding: connector.id })
-  if (manifest.skills) {
-    await change('bind', { binding: { area, installation, kind:'skill', entry, enabled:true } })
-    assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
-    checks.guidance = true
-  }
+  await change('bind', { binding: { area, installation, kind:'skill', entry, enabled:true } })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  checks.guidance = true
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()

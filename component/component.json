@@ -52,5 +52,15 @@
         "把我选的笔记整理成博客"
       ]
     }
+  ],
+  "widgets": [
+    {
+      "id": "blogger",
+      "name": "Blogger drafts and schedule",
+      "entry": "widgets/blogger.json",
+      "requires": [
+        "connector:blogger"
+      ]
+    }
   ]
 }

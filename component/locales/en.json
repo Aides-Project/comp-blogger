@@ -61,5 +61,17 @@
   "page.editResult": "Updated draft in Blogger",
   "page.publishResult": "Published post in Blogger",
   "page.scheduleResult": "Scheduled post in Blogger",
-  "skill.blogger.name": "Draft a blog post from my note"
+  "skill.blogger.name": "Draft a blog post from my note",
+  "widget.blogger.name": "Blogger drafts and schedule",
+  "tile.blog": "Blog ID",
+  "tile.select": "Choose one authorized numeric blog ID. Match its domain in Blogger posts first.",
+  "tile.queue": "Read draft and scheduled counts",
+  "tile.source": "Source",
+  "tile.drafts": "Drafts",
+  "tile.scheduled": "Scheduled posts",
+  "tile.coverage": "Coverage",
+  "tile.asOf": "Checked",
+  "tile.legend": "Drafts include posts with no approval pending. A partial count is a minimum.",
+  "tile.empty": "Open Blogger posts on this device and check counts for this blog. Counts expire within 5 minutes.",
+  "tile.error": "Counts unavailable. Reconnect if offline and check access. In Blogger posts on this device, check counts again. They expire within 5 minutes."
 }

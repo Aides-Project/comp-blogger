@@ -61,5 +61,17 @@
   "page.editResult": "Blogger 中更新的草稿",
   "page.publishResult": "Blogger 中已发布的文章",
   "page.scheduleResult": "Blogger 中定时发布的文章",
-  "skill.blogger.name": "把笔记整理成博文草稿"
+  "skill.blogger.name": "把笔记整理成博文草稿",
+  "widget.blogger.name": "Blogger 草稿与定时文章",
+  "tile.blog": "博客 ID",
+  "tile.select": "先在 Blogger 文章页核对域名，再选择一个已授权的数字博客 ID。",
+  "tile.queue": "查看草稿数和定时文章数",
+  "tile.source": "来源",
+  "tile.drafts": "草稿",
+  "tile.scheduled": "定时文章",
+  "tile.coverage": "统计范围",
+  "tile.asOf": "查询时间",
+  "tile.legend": "草稿数包含未申请审批的文章。ok 表示完整，partial 表示数量下限。",
+  "tile.empty": "请在本机打开 Blogger 文章页，查询此博客的统计。结果最多保留 5 分钟。",
+  "tile.error": "统计不可用。若已离线，请重新联网并核对博客权限。在本机 Blogger 文章页重新查询，结果最多保留 5 分钟。"
 }

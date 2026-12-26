@@ -82,3 +82,42 @@ test('handoff guidance distinguishes separate approvals, reader exposure and unk
   assert.match(english, /anyone may read.*UTC offset.*SCHEDULED.*Only LIVE.*unknown.*Never resend automatically/)
   assert.match(chinese, /所有人阅读.*UTC 时差.*SCHEDULED.*只有 LIVE.*结果未知.*禁止自动重发/)
 })
+
+test('the listing and each disconnected state point to a draft in Chat, never a saved post', () => {
+  const page = JSON.parse(read(manifest.views[0].entry))
+  assert.deepEqual(page.layout[0], { type: 'text', text: '@l10n:page.drafting' })
+  assert.equal(front.match(/^description: (.+)$/m)[1], skill.description)
+  assert.doesNotMatch(manifest.keywords.join(' '), /schedule|publish|发文|发布/i)
+  for (const [lang, chat, unavailable, skipLogin, excluded] of [
+    ['en', /Chat/, /unavailable/, /without signing in/, /exclude/i],
+    ['zh-Hans', /聊天/, /暂不支持|暂未开放/, /无需登录/, /不含/]
+  ]) {
+    const locale = JSON.parse(read('locales/' + lang + '.json'))
+    assert.match(locale['component.description'], skipLogin)
+    assert.match(locale['component.description'], unavailable)
+    for (const key of ['component.description','skill.blogger.description','page.drafting','page.empty','page.error','page.compose']) {
+      assert.match(locale[key], chat, key)
+    }
+    assert.ok(locale['page.drafting'].includes(locale['skill.blogger.name']))
+    assert.match(locale['page.drafting'], skipLogin)
+    for (const key of ['connector.blogger.resourceHint','view.blogger.description','widget.blogger.description','page.grant']) {
+      assert.match(locale[key], unavailable, key)
+    }
+    assert.match(locale['tile.empty'], excluded)
+    if (lang === 'en') {
+      assert.equal(locale['component.description'], manifest.description)
+      for (const kind of ['view','widget','skill']) assert.equal(locale[kind + '.blogger.description'], manifest[kind + 's'][0].description)
+    }
+  }
+})
+
+test('with no authorized excerpt or sign-in, neither language solicits an account or promises offline storage', () => {
+  assert.match(english, /does not guarantee offline processing or create a saved document/)
+  assert.match(chinese, /不能保证离线处理，也不会自动生成已保存的文档/)
+  assert.match(english, /authorship or permission is unclear, stop and ask.*Leave out private details and anything from Blogger/)
+  assert.match(chinese, /作者或授权不明确时，先停下.*请删去私密信息，不要包含 Blogger/)
+  assert.match(english, /Copy the draft from Chat.*Stop here while Blogger access is unavailable/)
+  assert.match(chinese, /将聊天里的草稿复制.*Blogger 访问尚未开放时，到此为止/)
+  assert.match(english, /Only if the host has enabled a reviewed Blogger connection/)
+  assert.match(chinese, /仅当宿主已启用审核通过的 Blogger 连接/)
+})

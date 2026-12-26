@@ -1,51 +1,73 @@
-# blogger
+# Blogger for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Review Blogger drafts before publishing a post.
+Turn a note you wrote into a post, compare it with your saved Blogger draft and decide when to share it. The writing guide works without a Blogger connection. Live access requires a reviewed sign-in configuration, which this local build does not include.
 
 ## Features
 
-The starter Skill edits one paragraph while keeping names, numbers and quoted text intact.
+- Choose a blog by ID and domain. Browse drafts, scheduled posts or published posts by label. Request the body only when you need it. For a published post with a verified Blogspot link, confirm the destination before opening it.
+- Preview plain text, compare both versions and save a new draft or revise one of your own. The editor escapes HTML and preserves line breaks. Rich HTML that cannot be saved without changes is read-only and appears as inert source.
+- Check one blog's draft and scheduled counts in the read-only widget. A partial count is a lower bound. Drafts include work that has no pending approval. Check the timestamp and reopen Blogger for a fresh reading.
 
 ## Getting started
 
-Enable **Edit prose** in a disposable Area and select it in Chat.
+1. Enable Blogger in the intended Area. In Accounts, connect Blogger through the system browser. Check the Google account, choose read access and enable only the blog list first. Other Google connections stay separate.
+2. List your blogs. Match both the numeric ID and domain, even when titles are identical. Return to the connection settings and allow one blog ID per line, such as `123456789`. Enable the reads you need for this Area and allow native display.
+3. Select the blog in the page and request posts. Readers should choose published posts. Authors can also check their own drafts. Choose an optional label, start at page 1 and follow the next page number. Each page holds up to 20 posts. Narrow the label if page 10 shows partial results.
+4. To use the widget, allow queue access and choose one authorized blog ID. To save or publish, add Blogger management access and enable each required action separately. Keep an independent copy of your own writing before closing the editor or changing accounts.
 
 ## Examples
 
-Ask “Make this clearer” and provide a sample such as “The lab opens at 9 on Friday.”
+Ask “Turn my selected note into a blog post.” Use only your own material that you may share with the selected model. The Skill stops at a local draft. Keep Blogger results out of Chat.
+
+- **Create.** In the desktop composer, start a new draft titled `A quieter route`, add a paragraph and labels `Walks, Maps`. Compare the text with the target blog, check the author, ID and domain and approve saving a remote draft. Other blog editors may see it. Verify the returned post ID and `DRAFT`.
+- **Revise.** Load the saved draft by ID. Edit your text and compare it with the remote copy. Check the timestamp and both versions before approving a replacement. On conflict, keep your text and reload the remote version before deciding what to keep. Use Blogger directly if the post is read-only.
+- **Publish or schedule.** Compare the unchanged saved draft again. Check reader settings in Blogger. Aides cannot verify a complete reader list. Continue only if anyone may read the post. Confirm the author, destination, audience, time zone and time in a separate approval. For example, `2030-10-27T10:00:00-04:00` in `America/New_York` means 14:00 UTC. Choose a future time at least two minutes away and include the numeric offset. Check `SCHEDULED` and the returned time. Only `LIVE` confirms publication.
+
+A preview expires after five minutes or a host restart. Repeat it after edits or cancellation. If a write times out or the receipt is missing, check the list and post details in Blogger. Do not send it again while the outcome is unknown.
 
 ## Requirements
 
-Use a compatible Aides build and a disposable workspace for development.
+Use Aides 0.8.3 or later with presentation v4, the native Blogger composer and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on client and host. Upgrade incompatible devices first. Live use needs network access, a reviewed desktop OAuth client, Blogger API v3 and a Google account with access to the selected blog. The component makes no purchases. Check the project's quotas and any hosting or domain costs separately.
+
+Use a title of up to 150 UTF-8 bytes, a plain-text body of up to 8,192 bytes and up to 20 unique comma-separated labels totaling at most 200 bytes. If sign-in is unavailable, check registration with the workspace administrator. If rate limited, wait before refreshing. If disconnected, reconnect the same account and recheck the blog ID.
 
 ## Permissions
 
-The starter Skill requests no additional file, account or network access.
+The host verifies identity with OpenID and reads Blogger with `blogger.readonly`. Saving drafts and publishing also need `blogger`. Google receives the authorized queries and approved changes. Comparison sends your input to the workspace host and reads Blogger without saving your new text there. Each write requires a new approval. A remote change is still possible between the final check and the write.
+
+Blogger results are restricted to native display. They cannot be used for local or cloud models, long-term storage, indexing, embeddings, forwarding or background automation. Disable actions or remove the Area binding, disconnect the account and revoke the grant in Google to end access. Removing this component leaves your own notes and remote posts intact. Manage scheduled posts in Blogger even after removal. Recheck account, blog IDs and disabled actions after reinstalling or upgrading.
 
 ## Development
 
-Check out [the tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) at the pinned commit.
-Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout.
-Replace the starter Skill, tests and documentation before distribution.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the candidate tools and confirm both service negotiation markers. Preserve public workflow references until compatible tools are publicly available and reviewed.
 
 ~~~sh
+node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" publication check
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/blogger-1.0.0.zip dist/blogger-1.0.0.zip.sha256
 ~~~
 
-Review GitHub About with `node "$AIDES_COMPONENT_CLI" publication about OWNER/comp-blogger`.
-An authorized creator can append `--apply` to fill a blank description.
-Move user changes from Unreleased to the manifest version in [the changelog](CHANGELOG.md).
-Run `publication check --version X.Y.Z` before requesting a matching protected tag.
+Set AIDES_DEBUG_SERVER to the absolute path of the matching debug executable. With the candidate tools, run the following isolated tests without Google credentials. See the [connection checklist](CONNECTION.md) before authorized service testing.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" inspect dist/blogger-1.0.0.zip
+node test/isolated.mjs dist/blogger-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/blogger-1.0.0.zip
+~~~
 
 ## Contributing
 
-Follow the [contribution guide](CONTRIBUTING.md) and use synthetic data.
+Read the [contribution guide](CONTRIBUTING.md). Use synthetic data and update both languages, the tests and the [changelog](CHANGELOG.md).
 
 ## License
 

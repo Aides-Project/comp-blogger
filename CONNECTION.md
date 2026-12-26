@@ -13,7 +13,7 @@ For the writer's steps, see [Getting started](README.md#getting-started) or [开
 | --- | --- | --- |
 | blogs | Read | Names, blog IDs and domains |
 | posts, detail | Read | [List](https://developers.google.com/blogger/docs/3.0/reference/posts/list) by state, label and page, then request a single post by ID |
-| queue | Read | Widget or View. At most 200 drafts and 200 scheduled posts. Retain lower-bound status |
+| queue | Read | The View refreshes counts. The widget reads only the same device’s current result for up to five minutes. At most 200 drafts and 200 scheduled posts. Retain lower-bound status |
 | compare | Read | Compare the entered draft with a fresh blog and optional post. No Google write |
 | create | Read and write | [Insert](https://developers.google.com/blogger/docs/3.0/reference/posts/insert) with `isDraft=true` and check a new draft ID |
 | edit | Read and write | [Patch](https://developers.google.com/blogger/docs/3.0/reference/posts/patch) with `publish=false` and verify the same draft |
@@ -31,6 +31,6 @@ For the writer's steps, see [Getting started](README.md#getting-started) or [开
 
 个人模式仅限项目创建者，无法转换为外部应用。多人测试另建获准的外部测试项目。发行方需核对项目主体、地区、配额、费用、隐私披露、组织限制和实际权限审核。启用 Blogger API v3，登记独立桌面客户端。由发起设备通过系统浏览器、PKCE 和一次性回环回调登录，宿主核对 OpenID 主体、环境、仓库与授权范围。未完成宿主审核时保持关闭。
 
-先授予只读权限并列出博客。按数字 ID 和域名消歧，逐项授权所选领域的资源。需要保存或发布时再授予管理权限。小组件只能查询数量，部分结果标为下限。内容及衍生数据仅限原生展示。断开、撤权、重连和卸载后检查两端，确认旧结果不可复用。
+先授予只读权限并列出博客。按数字 ID 和域名消歧，逐项授权所选领域的资源。需要保存或发布时再授予管理权限。在原生文章页面手动刷新数量。小组件只能在本机展示五分钟内仍获授权的结果，部分统计标为下限。内容及衍生数据仅限原生展示。断开、撤权、重连和卸载后检查两端，确认旧结果不可复用。
 
 在获准隔离博客用合成数据逐项核对上表，覆盖作者降权、分页异常、脚本、并发、撤销、审批过期和夏令时。仅允许无损修改自己的纯文本草稿。每次操作需新预览和单独审批。核对读者设置，无法接受公开阅读时停止发布。创建后丢失回执时，先检查远端实际文章数，禁止自动重发。定时发布必须回读精确时间与状态。

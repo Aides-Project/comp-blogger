@@ -1,0 +1,585 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.blogger.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "id": "",
+    "state": "DRAFT",
+    "label": "",
+    "page": "1",
+    "title": "",
+    "body": "",
+    "labels": "",
+    "domain": "",
+    "author": "",
+    "version": "",
+    "zone": "",
+    "audience": "",
+    "when": ""
+  },
+  "actions": [
+    {
+      "id": "blogs",
+      "operation": "blogs",
+      "name": "@l10n:page.blogs",
+      "input": {}
+    },
+    {
+      "id": "posts",
+      "operation": "posts",
+      "name": "@l10n:page.posts",
+      "input": {
+        "resource": "$state.resource",
+        "state": "$state.state",
+        "label": "$state.label",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "queue",
+      "operation": "queue",
+      "name": "@l10n:page.queue",
+      "input": {
+        "resource": "$state.resource"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:page.detail",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "compare",
+      "operation": "compare",
+      "name": "@l10n:page.compare",
+      "input": {
+        "resource": "$state.resource",
+        "title": "$state.title",
+        "body": "$state.body",
+        "labels": "$state.labels",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:page.create",
+      "input": {
+        "resource": "$state.resource",
+        "title": "$state.title",
+        "body": "$state.body",
+        "labels": "$state.labels",
+        "domain": "$state.domain",
+        "author": "$state.author",
+        "version": "$state.version"
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "edit",
+      "name": "@l10n:page.edit",
+      "input": {
+        "resource": "$state.resource",
+        "title": "$state.title",
+        "body": "$state.body",
+        "labels": "$state.labels",
+        "domain": "$state.domain",
+        "author": "$state.author",
+        "version": "$state.version",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "publish",
+      "operation": "publish",
+      "name": "@l10n:page.publish",
+      "input": {
+        "resource": "$state.resource",
+        "title": "$state.title",
+        "body": "$state.body",
+        "labels": "$state.labels",
+        "domain": "$state.domain",
+        "author": "$state.author",
+        "version": "$state.version",
+        "id": "$state.id",
+        "zone": "$state.zone",
+        "audience": "$state.audience"
+      }
+    },
+    {
+      "id": "schedule",
+      "operation": "schedule",
+      "name": "@l10n:page.schedule",
+      "input": {
+        "resource": "$state.resource",
+        "title": "$state.title",
+        "body": "$state.body",
+        "labels": "$state.labels",
+        "domain": "$state.domain",
+        "author": "$state.author",
+        "version": "$state.version",
+        "id": "$state.id",
+        "zone": "$state.zone",
+        "audience": "$state.audience",
+        "when": "$state.when"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:page.connection"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.choose",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.grant"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.blogs",
+          "action": "blogs"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "blogs",
+      "itemsKey": "items",
+      "title": "@l10n:page.blogsResult",
+      "fields": [
+        "title",
+        "domain",
+        "resource"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.blogTitle"
+        },
+        "domain": {
+          "label": "@l10n:page.domain"
+        },
+        "resource": {
+          "label": "@l10n:page.resource"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.browse",
+      "children": [
+        {
+          "type": "input",
+          "id": "resource",
+          "title": "@l10n:page.resource",
+          "required": true
+        },
+        {
+          "type": "picker",
+          "id": "state",
+          "title": "@l10n:page.state",
+          "options": [
+            "DRAFT",
+            "SCHEDULED",
+            "LIVE"
+          ],
+          "optionLabels": [
+            "@l10n:page.draftOption",
+            "@l10n:page.scheduledOption",
+            "@l10n:page.liveOption"
+          ],
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "label",
+          "title": "@l10n:page.label",
+          "action": "posts"
+        },
+        {
+          "type": "picker",
+          "id": "page",
+          "title": "@l10n:page.page",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.pages"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.posts",
+          "action": "posts"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.queue",
+          "action": "queue"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "queue",
+      "title": "@l10n:page.queueResult",
+      "fields": [
+        "resource",
+        "drafts",
+        "scheduled",
+        "status",
+        "asOf"
+      ],
+      "columns": {
+        "resource": {
+          "label": "@l10n:page.resource"
+        },
+        "drafts": {
+          "label": "@l10n:page.drafts",
+          "format": "decimal",
+          "scale": 0
+        },
+        "scheduled": {
+          "label": "@l10n:page.scheduled",
+          "format": "decimal",
+          "scale": 0
+        },
+        "status": {
+          "label": "@l10n:page.status"
+        },
+        "asOf": {
+          "label": "@l10n:page.asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "posts",
+      "itemsKey": "items",
+      "title": "@l10n:page.postsResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated",
+        "labels",
+        "published",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "labels": {
+          "label": "@l10n:page.labels"
+        },
+        "published": {
+          "label": "@l10n:page.published",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.link"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.read",
+      "children": [
+        {
+          "type": "input",
+          "id": "id",
+          "title": "@l10n:page.id",
+          "action": "detail",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.detail",
+          "action": "detail"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "itemsKey": "items",
+      "title": "@l10n:page.detailResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated",
+        "labels",
+        "published",
+        "link",
+        "editable",
+        "body"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "labels": {
+          "label": "@l10n:page.labels"
+        },
+        "published": {
+          "label": "@l10n:page.published",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.link"
+        },
+        "editable": {
+          "label": "@l10n:page.editable"
+        },
+        "body": {
+          "label": "@l10n:page.body"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.compose"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.review"
+    },
+    {
+      "type": "result",
+      "action": "compare",
+      "itemsKey": "items",
+      "title": "@l10n:page.compareResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated",
+        "labels",
+        "editable"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "labels": {
+          "label": "@l10n:page.labels"
+        },
+        "editable": {
+          "label": "@l10n:page.editable"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "create",
+      "itemsKey": "items",
+      "title": "@l10n:page.createResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "edit",
+      "itemsKey": "items",
+      "title": "@l10n:page.editResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "publish",
+      "itemsKey": "items",
+      "title": "@l10n:page.publishResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated",
+        "published"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "published": {
+          "label": "@l10n:page.published",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "schedule",
+      "itemsKey": "items",
+      "title": "@l10n:page.scheduleResult",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "author",
+        "updated",
+        "published"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.title"
+        },
+        "id": {
+          "label": "@l10n:page.id"
+        },
+        "state": {
+          "label": "@l10n:page.state"
+        },
+        "author": {
+          "label": "@l10n:page.author"
+        },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "published": {
+          "label": "@l10n:page.published",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    }
+  ]
+}

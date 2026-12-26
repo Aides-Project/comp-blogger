@@ -25,5 +25,15 @@
     "草稿",
     "发文",
     "定时发布"
+  ],
+  "views": [
+    {
+      "id": "blogger",
+      "name": "Blogger posts",
+      "entry": "views/blogger.json",
+      "requires": [
+        "connector:blogger"
+      ]
+    }
   ]
 }

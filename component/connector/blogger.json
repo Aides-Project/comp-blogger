@@ -1,0 +1,1625 @@
+{
+  "connections": [
+    {
+      "id": "blogger",
+      "origin": "https://www.googleapis.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "blog",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "blogs",
+      "name": "List Blogger blogs",
+      "aliases": [
+        "列出 Blogger 博客"
+      ],
+      "description": "Check IDs and domains before granting access.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20,
+                  "format": "resource"
+                },
+                "domain": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 253
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "resource",
+                "domain",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "posts",
+      "name": "Browse blog posts",
+      "aliases": [
+        "浏览博文"
+      ],
+      "description": "Filter by state and label. Pages start at 1.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "LIVE",
+              "SCHEDULED"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2,
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR",
+              "READER"
+            ]
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "DRAFT",
+                    "LIVE",
+                    "SCHEDULED"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "queue",
+      "name": "Check the publishing queue",
+      "aliases": [
+        "查看发布队列"
+      ],
+      "description": "Count drafts and scheduled posts. Partial counts are lower bounds.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "drafts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "scheduled": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 0,
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "drafts",
+          "scheduled",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Read a blog post",
+      "aliases": [
+        "读取博文"
+      ],
+      "description": "Check the latest content and publication state.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR",
+              "READER"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "DRAFT",
+                    "LIVE",
+                    "SCHEDULED"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels",
+                "body",
+                "editable"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "name": "Compare a draft",
+      "aliases": [
+        "比较草稿"
+      ],
+      "description": "Preview text and compare it with a saved draft before approving.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "resource",
+          "title",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR",
+              "READER"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "preview": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 9000
+          },
+          "different": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "DRAFT",
+                    "LIVE",
+                    "SCHEDULED"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels",
+                "body",
+                "editable"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "preview",
+          "different",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Save a new Blogger draft",
+      "aliases": [
+        "新建站内草稿"
+      ],
+      "description": "Blog editors may see the draft. Check Blogger before repeating a timed-out request.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "title",
+          "body",
+          "domain",
+          "author",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "DRAFT"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels",
+                "body",
+                "editable"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Edit a Blogger draft",
+      "aliases": [
+        "修改站内草稿"
+      ],
+      "description": "Replace the text of your saved draft after a fresh comparison.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "resource",
+          "title",
+          "body",
+          "domain",
+          "author",
+          "version",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "DRAFT"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels",
+                "body",
+                "editable"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "publish",
+      "name": "Publish a post now",
+      "aliases": [
+        "立即发布博文"
+      ],
+      "description": "Anyone may read the saved draft. Verify reader access in Blogger first.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "public"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "title",
+          "body",
+          "domain",
+          "author",
+          "version",
+          "id",
+          "zone",
+          "audience"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "LIVE"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels",
+                "body",
+                "editable"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule a blog post",
+      "aliases": [
+        "定时发布博文"
+      ],
+      "description": "Check Blogger reader access and the time zone. Use a local time with a numeric offset.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "labels": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "public"
+            ]
+          },
+          "when": {
+            "type": "string",
+            "minLength": 25,
+            "maxLength": 25
+          }
+        },
+        "required": [
+          "resource",
+          "title",
+          "body",
+          "domain",
+          "author",
+          "version",
+          "id",
+          "zone",
+          "audience",
+          "when"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "blogger"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "format": "resource"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "AUTHOR"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "SCHEDULED"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2048
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "body": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "author",
+                "labels",
+                "body",
+                "editable",
+                "published"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "asOf",
+          "resource",
+          "domain",
+          "author",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "blogger",
+      "resources": [
+        "blog"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "blogger"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2932 @@
+[
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "resource": "14",
+          "domain": "site.example",
+          "title": "Site"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "resource": "14",
+          "domain": "site.example",
+          "title": "Site"
+        }
+      ],
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 1,
+      "scheduled": 2
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 1,
+      "scheduled": 2,
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nNew note\n\nReading, Ideas",
+      "different": false,
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nNew note\n\nReading, Ideas",
+      "different": false,
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00",
+      "url": "https://untrusted.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "published": "2030-10-27T14:00:00Z"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "published": "2030-10-27T14:00:00Z"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "credential": "invalid"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "empty",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "blogs",
+    "input": {},
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "resource": "14",
+          "domain": "site.example",
+          "title": "Site"
+        },
+        {
+          "resource": "15",
+          "domain": "other.example",
+          "title": "Site"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "empty",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14",
+      "page": "11"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "unrequested"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14",
+      "page": "10"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "partial",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "posts",
+    "input": {
+      "resource": "14",
+      "state": "LIVE"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "next": "2"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "partial",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 200,
+      "scheduled": 1
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 0,
+      "scheduled": 0
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 1,
+      "scheduled": 1
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {}
+      ],
+      "resource": "14",
+      "drafts": 1,
+      "scheduled": 2
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 1,
+      "scheduled": 2,
+      "body": "Hidden"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "queue",
+    "input": {
+      "resource": "14"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "drafts": 201,
+      "scheduled": 2
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "detail",
+    "input": {
+      "resource": "14",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nOld text\n\nReading, Ideas",
+      "different": true,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "<script>alert(1)</script>",
+          "editable": false
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nNew note\n\nReading, Ideas",
+      "different": true
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nNew note\n\nReading, Ideas",
+      "different": true,
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nNew note\n\nReading, Ideas",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "READER"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "create",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "Old text",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bad"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:00:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "Old text",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "READER"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "edit",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bad",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "READER"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bad",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "publish",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "private"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "link": "https://site.example/2027/09/note.html"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "LIVE",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "published": "2030-10-27T14:00:00Z"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "published": "2030-10-27T14:00:00Z"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "READER"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "bad",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "published": "2030-10-27T14:00:00Z"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "public",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "schedule",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "domain": "site.example",
+      "author": "012",
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "id": "89",
+      "zone": "America/New_York",
+      "audience": "private",
+      "when": "2030-10-27T10:00:00-04:00"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "SCHEDULED",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": false,
+          "published": "2030-10-27T14:00:00Z"
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR"
+    }
+  },
+  {
+    "connector": "blogger",
+    "operation": "compare",
+    "input": {
+      "resource": "14",
+      "title": "Note",
+      "body": "New note",
+      "labels": "Reading, Ideas",
+      "id": "89"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "blogger",
+      "status": "ok",
+      "asOf": "2027-09-01T00:00:00Z",
+      "items": [
+        {
+          "id": "89",
+          "title": "Note",
+          "state": "DRAFT",
+          "updated": "2027-09-01T00:01:00Z",
+          "author": "012",
+          "labels": "Reading,Ideas",
+          "body": "New note",
+          "editable": true
+        }
+      ],
+      "resource": "14",
+      "domain": "site.example",
+      "author": "012",
+      "role": "AUTHOR",
+      "preview": "Note\n\nNew note\n\nReading, Ideas",
+      "different": false,
+      "version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  }
+]

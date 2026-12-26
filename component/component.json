@@ -1,16 +1,29 @@
 {
   "schemaVersion": 1,
   "id": "blogger",
-  "name": "blogger",
+  "name": "Blogger",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review Blogger drafts before publishing a post.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare Blogger drafts, review changes and publish or schedule a saved post.",
   "license": "MIT",
-  "skills": [
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "blogger",
+      "name": "Blogger",
+      "entry": "connector/blogger.json"
     }
+  ],
+  "keywords": [
+    "Blogger",
+    "Blogspot",
+    "blog",
+    "draft",
+    "schedule",
+    "publish",
+    "博客",
+    "博文",
+    "草稿",
+    "发文",
+    "定时发布"
   ]
 }

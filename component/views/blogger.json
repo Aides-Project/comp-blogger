@@ -134,6 +134,10 @@
   ],
   "layout": [
     {
+      "type": "text",
+      "text": "@l10n:page.drafting"
+    },
+    {
       "type": "binding",
       "title": "@l10n:page.connection"
     },

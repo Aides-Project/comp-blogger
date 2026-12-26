@@ -4,7 +4,7 @@
   "name": "Blogger",
   "version": "1.0.0",
   "minAidesVersion": "0.8.3",
-  "description": "Compare Blogger drafts, review changes and publish or schedule a saved post.",
+  "description": "Turn your own notes into a blog draft in Chat without signing in to Blogger. Blogger access and publishing are unavailable.",
   "license": "MIT",
   "connectors": [
     {
@@ -18,13 +18,11 @@
     "Blogspot",
     "blog",
     "draft",
-    "schedule",
-    "publish",
+    "writing",
     "博客",
     "博文",
     "草稿",
-    "发文",
-    "定时发布"
+    "写作"
   ],
   "views": [
     {
@@ -33,7 +31,8 @@
       "entry": "views/blogger.json",
       "requires": [
         "connector:blogger"
-      ]
+      ],
+      "description": "Browsing, comparing and saving posts require a Blogger connection, currently unavailable."
     }
   ],
   "skills": [
@@ -50,7 +49,8 @@
       "examples": [
         "Turn my selected note into a blog post.",
         "把我选的笔记整理成博客"
-      ]
+      ],
+      "description": "Share your own text with an approved model to draft a title, body and optional labels in Chat. No Blogger sign-in, saving or publishing."
     }
   ],
   "widgets": [
@@ -60,7 +60,8 @@
       "entry": "widgets/blogger.json",
       "requires": [
         "connector:blogger"
-      ]
+      ],
+      "description": "Counts require a Blogger connection, currently unavailable. Chat drafts are never counted."
     }
   ]
 }

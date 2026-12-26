@@ -93,6 +93,34 @@ try {
   assert.ok(['missingReview','untrustedComponent','unregistered'].includes(auth.availability), auth.availability)
   assert.ok(!auth.profiles.some(item => item.declaration === entry || item.origin === 'https://www.googleapis.com'))
   assert.equal(auth.manualScopes?.length ?? 0, 0)
+  // Start as a writer with no connector, View, Widget, account or permissions.
+  // Exercise the Chat selector and the host's verified package read, not just
+  // the settings row. No model request or note is needed for this check.
+  const draft = { id:randomUUID().toUpperCase(), area }
+  const options = () => call('context/options', draft)
+  const skillOptions = async () => (await options()).items.filter(item => item.kind === 'skill')
+  assert.deepEqual(await skillOptions(), [])
+  await change('bind', {binding:{area,installation,kind:'skill',entry,enabled:true,manual:true}})
+  const writing = await catalog()
+  assert.deepEqual(writing.bindings.map(item => item.kind), ['skill'])
+  const [skill] = writing.bindings
+  assert.ok(!skill.connector && !skill.connection)
+  const {items,revision} = await options()
+  const [option] = items.filter(item => item.kind === 'skill')
+  assert.equal(option.id,skill.id)
+  assert.equal(option.label,manifest.skills[0].name)
+  assert.equal(option.preview,manifest.skills[0].description)
+  const previewPath = 'context/preview/' + skill.id + '/' + revision
+  const preview = await call(previewPath,draft)
+  const guide = readFileSync(new URL('../component/' + manifest.skills[0].entry, import.meta.url), 'utf8')
+  assert.ok(preview.text.endsWith(guide))
+  const other = {id:randomUUID().toUpperCase()}
+  assert.ok(!(await call('context/options',other)).items.some(item => item.id === skill.id))
+  await change('remove',{binding:skill.id})
+  assert.deepEqual(await skillOptions(), [])
+  const removed = await call(previewPath,draft,true)
+  assert.equal(removed,409)
+  const chat = {noConnector:true,verifiedSkill:true,scopeIsolated:true,removed}
   const resource = '14'
   const binding = { area, installation, kind: 'connector', entry, enabled: true,
     operations: operations.slice(0, 5), resources: [resource], dataPurposes: ['display'] }
@@ -116,7 +144,7 @@ try {
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
   assert.deepEqual(connector.resources, [resource])
   assert.ok(!connector.operations.some(id => ['publish','edit','create','schedule'].includes(id)))
-  const checks = { incompatible, wrongResource, wrongPurpose, unknown, availability: auth.availability }
+  const checks = { chat, incompatible, wrongResource, wrongPurpose, unknown, availability: auth.availability }
   assert.deepEqual(installed.languages, ['en','zh-Hans'])
   for (const lang of installed.languages) {
     const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
@@ -125,6 +153,9 @@ try {
         const key = group.slice(0,-1) + '.' + item.id + '.name'
         assert.equal(installed.locales[lang][key], names[key])
       }
+    }
+    for (const key of ['component.description','skill.blogger.description','view.blogger.description','widget.blogger.description']) {
+      assert.equal(installed.locales[lang][key], names[key])
     }
     const hint = installed.locales[lang]['connector.blogger.resourceHint']
     assert.equal(hint, names['connector.blogger.resourceHint'])
@@ -137,6 +168,15 @@ try {
     const configuration = widget ? {resource} : undefined
     await change('bind', {binding: {area, installation, kind, entry, enabled:true, connector:connector.id, configuration}})
     const active = await catalog()
+    const refs = [...JSON.stringify(page).matchAll(/@l10n:([\w.-]+)/g)]
+    assert.ok(refs.length)
+    for (const lang of installed.languages) {
+      const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
+      for (const [,key] of refs) {
+        if (key.startsWith('page.')) assert.equal(installed.locales[lang][key], undefined, key)
+        assert.equal(active.installations[0].locales[lang][key], names[key], key)
+      }
+    }
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = {area, binding:bound.id, version:bound.version, presentationVersion:4}
     assert.deepEqual((await api('page',scope)).page, page)
@@ -152,11 +192,16 @@ try {
     }
     assert.deepEqual(new Set(Object.keys(unconnected)),new Set(widget ? ['queue'] : operations))
     await change('remove',{binding:bound.id})
+    const [closed] = (await catalog()).installations
+    for (const lang of installed.languages) {
+      for (const [,key] of refs) if (key.startsWith('page.')) assert.equal(closed.locales[lang][key], undefined, key)
+    }
     checks[kind] = {unconnected, removed:await api('page',scope,true)}
   }
   await change('remove', { binding: connector.id })
   await change('bind', { binding: { area, installation, kind:'skill', entry, enabled:true } })
   assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  assert.equal((await skillOptions()).length,1)
   checks.guidance = true
   await change('leave', membership)
   await change('uninstall', { installation })

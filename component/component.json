@@ -3,14 +3,14 @@
   "id": "blogger",
   "name": "Blogger",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Turn your own notes into a blog draft in Chat without signing in to Blogger. Blogger access and publishing are unavailable.",
   "license": "MIT",
   "connectors": [
     {
       "id": "blogger",
       "name": "Blogger",
-      "entry": "connector/blogger.json"
+      "entry": "connectors/blogger.json"
     }
   ],
   "keywords": [

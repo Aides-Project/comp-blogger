@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { isDeepStrictEqual } from 'node:util'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/blogger.json' with { type: 'json' }
+import connector from '../component/connectors/blogger.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const read = path => readFileSync(new URL('../component/' + path, import.meta.url), 'utf8')

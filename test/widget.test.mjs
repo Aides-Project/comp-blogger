@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
 import page from '../component/widgets/blogger.json' with { type: 'json' }
-import connector from '../component/connector/blogger.json' with { type: 'json' }
+import connector from '../component/connectors/blogger.json' with { type: 'json' }
 import en from '../component/locales/en.json' with { type: 'json' }
 import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }

@@ -45,7 +45,7 @@ A preview expires after five minutes or a host restart. Repeat it after edits or
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation v4, the native Blogger composer and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on client and host. Upgrade incompatible devices first. Live use needs network access, a reviewed desktop OAuth client, Blogger API v3 and a Google account with access to the selected blog. The component makes no purchases. Check the project's quotas and any hosting or domain costs separately.
+Use Aides 0.8.6 or later with presentation v4, the native Blogger composer and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on client and host. Upgrade incompatible devices first. Live use needs network access, a reviewed desktop OAuth client, Blogger API v3 and a Google account with access to the selected blog. The component makes no purchases. Check the project's quotas and any hosting or domain costs separately.
 
 Use a title of up to 150 UTF-8 bytes, a plain-text body of up to 8,192 bytes and up to 20 unique comma-separated labels totaling at most 200 bytes. If sign-in is unavailable, check registration with the workspace administrator. If rate limited, wait before refreshing. If disconnected, reconnect the same account and recheck the blog ID.
 

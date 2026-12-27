@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/blogger.json' with { type: 'json' }
+import connector from '../component/connectors/blogger.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const operations = Object.fromEntries(connector.operations.map(op => [op.id, op]))
@@ -12,8 +12,8 @@ const outputs = id => cases.filter(row => row.operation === id && row.output && 
 test('Blogger has one dedicated service, no shared Google login or storage', () => {
   assert.equal(manifest.id, 'blogger')
   assert.equal(manifest.version, '1.0.0')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors, [{id:'blogger',name:'Blogger',entry:'connector/blogger.json'}])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors, [{id:'blogger',name:'Blogger',entry:'connectors/blogger.json'}])
   assert.deepEqual(connector.connections, [{id:'blogger',origin:'https://www.googleapis.com'}])
   assert.deepEqual(connector.resources, [{id:'blog',type:'resource'}])
   assert.equal(connector.datasets, undefined)

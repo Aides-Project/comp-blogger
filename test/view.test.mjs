@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import page from '../component/views/blogger.json' with { type: 'json' }
-import connector from '../component/connector/blogger.json' with { type: 'json' }
+import connector from '../component/connectors/blogger.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const flatten = nodes => nodes.flatMap(node => [node, ...flatten(node.children ?? [])])

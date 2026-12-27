@@ -21,7 +21,10 @@ assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'blogger')
 for (const kind of ['views','widgets','skills']) assert.deepEqual(manifest[kind]?.map(item => item.id), ['blogger'])
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
+const readPage = item => JSON.parse(readFileSync(new URL('../component/' + item.entry, import.meta.url)))
+const { widgetPresentation, ...liveWidget } = readPage(manifest.widgets[0])
+assert.equal(widgetPresentation.version, 1)
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -85,6 +88,14 @@ try {
   await change('join', membership)
   const entry = 'blogger'
   const [installed] = (await catalog()).installations
+  // Templates are available before any binding and contain no live page or account fields.
+  assert.deepEqual(installed.widgetTemplates, { [entry]: { size: liveWidget.size, widgetPresentation } })
+  const oldQuery = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete oldQuery.hostCapabilities.widgetPresentation
+  const [oldClient] = (await call('components/manage', oldQuery)).installations
+  assert.equal(oldClient.widgetTemplates, undefined)
+  assert.equal(oldClient.hostRequirements.widgetPresentation, undefined)
+  assert.equal(oldClient.upgradeClient, false)
   const operations = ['blogs','posts','queue','detail','compare','create','edit','publish','schedule']
   const purposes = installed.connectors[entry].purposeUses
   assert.deepEqual(new Set(Object.keys(purposes)), new Set(operations))
@@ -157,6 +168,14 @@ try {
     for (const key of ['component.description','skill.blogger.description','view.blogger.description','widget.blogger.description']) {
       assert.equal(installed.locales[lang][key], names[key])
     }
+    for (const row of widgetPresentation.sample.rows) {
+      for (const ref of Object.values(row)) {
+        const key = ref.slice('@l10n:'.length)
+        assert.ok(names[key], key)
+        assert.equal(installed.locales[lang][key], names[key], key)
+        if (key.startsWith('tile.sample.')) assert.equal(oldClient.locales[lang][key], undefined, key)
+      }
+    }
     const hint = installed.locales[lang]['connector.blogger.resourceHint']
     assert.equal(hint, names['connector.blogger.resourceHint'])
     assert.match(hint, /123456789/)
@@ -164,7 +183,7 @@ try {
   for (const kind of ['view','widget']) {
     const item = manifest[kind + 's']?.[0]
     const widget = kind === 'widget'
-    const page = JSON.parse(readFileSync(new URL('../component/' + item.entry, import.meta.url)))
+    const page = widget ? liveWidget : readPage(item)
     const configuration = widget ? {resource} : undefined
     await change('bind', {binding: {area, installation, kind, entry, enabled:true, connector:connector.id, configuration}})
     const active = await catalog()
@@ -180,6 +199,10 @@ try {
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = {area, binding:bound.id, version:bound.version, presentationVersion:4}
     assert.deepEqual((await api('page',scope)).page, page)
+    if (widget) {
+      const oldPage = { ...scope, action: 'page', hostCapabilities: oldQuery.hostCapabilities }
+      assert.deepEqual((await call('components/manage', oldPage)).page, liveWidget)
+    }
     const unconnected = {}
     // Try real, schema-valid fixture inputs. The unsigned test ZIP must never
     // contact Google, grant a session, disclose queue counts or start a write.

@@ -6,11 +6,13 @@
 
 Turn your own note into a blog draft in Chat without signing in to Blogger. A model authorized to process the selected text must be available.
 
-**Blogger access is unavailable pending Google registration and review.** The native editor, widget, reading, comparison, saving, publishing and scheduling are unavailable. The following service instructions apply only after approval.
+**Blogger access is unavailable pending Google registration and review.** The native editor, live widget counts, reading, comparison, saving, publishing and scheduling are unavailable. The following service instructions apply only after approval.
 
 ## Features
 
 **Draft a blog post from my note** returns a title, plain-text body and optional labels. It never reads from Blogger or saves or publishes the result.
+
+In **Edit widgets**, preview the Blogger widget in three sizes. Small shows a sample draft count. Medium and large also show scheduled posts and the time of the check. The preview uses fictional figures and never connects to Google.
 
 ### Service features pending approval
 
@@ -45,7 +47,7 @@ A preview expires after five minutes or a host restart. Repeat it after edits or
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation v4, the native Blogger composer and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on client and host. Upgrade incompatible devices first. Live use needs network access, a reviewed desktop OAuth client, Blogger API v3 and a Google account with access to the selected blog. The component makes no purchases. Check the project's quotas and any hosting or domain costs separately.
+Use Aides 0.8.6 or later with presentation v4, the native Blogger composer and matching `widgetPresentation:1`, `service:1`, `ecosystemServices:2` and `serviceGroups:1` on client and host. Upgrade incompatible devices first. Live use needs network access, a reviewed desktop OAuth client, Blogger API v3 and a Google account with access to the selected blog. The component makes no purchases. Check the project's quotas and any hosting or domain costs separately.
 
 Use a title of up to 150 UTF-8 bytes, a plain-text body of up to 8,192 bytes and up to 20 unique comma-separated labels totaling at most 200 bytes. If sign-in is unavailable, check registration with the workspace administrator. If rate limited, wait before refreshing. If disconnected, reconnect the same account and recheck the blog ID.
 
@@ -61,7 +63,9 @@ Blogger results are restricted to native display. They cannot be used for local 
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify the dedicated Blogger profile even though it shares a Google API origin with Drive. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+This unreleased source requires a matching local CLI and SDK that support the connectors directory and widgetPresentation v1. The [pinned workflow tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) still target the previous package format.
+
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the compatible local checkout. Use the CLI and SDK from that same revision. Verify the dedicated Blogger profile even though it shares a Google API origin with Drive. Before installation, check that `inspect` lists widgetPresentation v1, service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

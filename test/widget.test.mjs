@@ -115,3 +115,23 @@ test('Both languages explain partial counts, approval scope and recovery after e
     assert.match(locale['tile.error'], offline)
   }
 })
+
+test('The three gallery sizes show only localized sample counts and check time', () => {
+  assert.equal(page.size, 'medium')
+  const {version, variants, sample} = page.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small: {maxRows: 1}, medium: {maxRows: 3}, large: {maxRows: 6}})
+  assert.deepEqual(sample, {rows: ['drafts', 'scheduled', 'asOf'].map(field => ({
+    title: '@l10n:tile.' + field,
+    value: '@l10n:tile.sample.' + field
+  }))})
+  for (const [locale, expected] of [[en, ['7 posts', '2 posts', '10:15 AM']], [zh, ['7 篇', '2 篇', '上午 10:15']]]) {
+    const values = sample.rows.map(row => locale[row.value.slice('@l10n:'.length)])
+    assert.deepEqual(values, expected)
+  }
+  for (const [i, field] of ['drafts', 'scheduled', 'asOf'].entries()) {
+    const display = displays.find(node => node.fields.includes(field))
+    assert.equal(sample.rows[i].title, display.columns[field].label)
+  }
+  assert.doesNotMatch(JSON.stringify(page.layout), /tile\.sample\./)
+})

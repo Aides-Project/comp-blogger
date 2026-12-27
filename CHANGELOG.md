@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Blogger draft and scheduled post counts in three widget sizes using fictional data. This version requires Aides 0.8.6 or later. Live access still awaits Google review.
+
 ## 1.0.0
 
 ### Added

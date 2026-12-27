@@ -3,6 +3,22 @@
   "title": "@l10n:widget.blogger.name",
   "accessibility": "@l10n:widget.blogger.name",
   "target": "blogger",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        { "title": "@l10n:tile.drafts", "value": "@l10n:tile.sample.drafts" },
+        { "title": "@l10n:tile.scheduled", "value": "@l10n:tile.sample.scheduled" },
+        { "title": "@l10n:tile.asOf", "value": "@l10n:tile.sample.asOf" }
+      ]
+    }
+  },
   "configuration": {
     "type": "object",
     "properties": {

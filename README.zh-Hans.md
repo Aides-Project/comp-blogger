@@ -6,11 +6,13 @@
 
 在对话中把自己的笔记整理成博文草稿，无需登录 Blogger。请使用获准处理所选文字的可用模型。
 
-**Google 注册和审核尚未完成，Blogger 服务暂不可用。** 原生编辑器、小组件、读取、比较、保存、发布和定时发布均未开放。下文涉及 Blogger 服务的操作仅供获批后参考。
+**Google 注册和审核尚未完成，Blogger 服务暂不可用。** 原生编辑器、小组件实时统计、读取、比较、保存、发布和定时发布均未开放。下文涉及 Blogger 服务的操作仅供获批后参考。
 
 ## 功能 {#features}
 
 “把笔记整理成博文草稿”会给出标题、纯文本正文及可选标签。技能不读取 Blogger 内容，也不会保存或发布草稿。
+
+在「编辑小组件」中可预览 Blogger 小组件的三种尺寸。小号显示草稿数，中号和大号还显示定时文章数与查询时间。预览使用虚构数据，不连接 Google。
 
 ### 获批后可用的服务功能
 
@@ -45,7 +47,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.6 或更高版本、第四版原生页面和 Blogger 编辑器。客户端与主机须同时支持 `service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。设备不兼容时请先升级。访问真实博客需要网络、经审核的桌面 OAuth 客户端、Blogger API v3 和对所选博客有权限的 Google 账号。组件不会代购服务。请另行核对项目配额和托管、域名等费用。
+需要 Aides 0.8.6 或更高版本、第四版原生页面和 Blogger 编辑器。客户端与主机须同时支持 `widgetPresentation:1`、`service:1`、`ecosystemServices:2` 和 `serviceGroups:1`。设备不兼容时请先升级。访问真实博客需要网络、经审核的桌面 OAuth 客户端、Blogger API v3 和对所选博客有权限的 Google 账号。组件不会代购服务。请另行核对项目配额和托管、域名等费用。
 
 以 UTF-8 字节计，标题最多 150 字节，纯文本正文最多 8192 字节。最多 20 个不重复的标签，用英文逗号分隔，共计最多 200 字节。登录不可用时请联系工作区管理员核对注册配置。遇到限流请稍后刷新。断开后重新连接原账号并复核博客 ID。
 
@@ -61,7 +63,9 @@ Blogger 返回的数据仅限原生展示，禁止用于本地或云端模型、
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查源码、词典、契约、文档和安装包。虽然 Blogger 与 Drive 共用 Google API 域名，仍需核对 Blogger 的独立配置。使用配套调试服务端完成隔离安装、拒绝路径与卸载。真实测试前请阅读[连接清单](CONNECTION.md)。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+未发布源码需要配套的本地 CLI 和 SDK，支持 connectors 目录和 widgetPresentation v1。[工作流固定版本](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)仍适用于旧格式。
+
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为配套本地工具中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查源码、词典、契约、文档和安装包。虽然 Blogger 与 Drive 共用 Google API 域名，仍需核对 Blogger 的独立配置。使用配套调试服务端完成隔离安装、拒绝路径与卸载。真实测试前请阅读[连接清单](CONNECTION.md)。安装前确认 `inspect` 的 hostRequirements 包含 widgetPresentation v1、service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ## 贡献 {#contributing}
 
